@@ -1,0 +1,211 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #3e3b3b;
+}
+
+/* ===== COIN WRAPPER ===== */
+.coin-wrapper {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.coin-wrapper.zoom {
+  transform: scale(1.7);
+}
+
+.coin {
+  width: 200px;
+  height: 200px;
+  transform-style: preserve-3d;
+  position: relative;
+  transition: transform 2s cubic-bezier(0.25, 0.1, 0.25, 1);
+  cursor: pointer;
+  will-change: transform;
+}
+
+/* ===== FACES ===== */
+.front,
+.back {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backface-visibility: hidden;
+  font-family: system-ui, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.front {
+  background-color: #6b4a00;
+  border: none;
+  box-shadow:
+    inset 0 0 0 2px #6b4a00,
+    inset 0 0 0 4px #a66b00,
+    inset 0 0 0 6px #6b4a00;
+  transform: translateZ(17px);
+  overflow: hidden;
+}
+
+.front img {
+  width: 115%;
+  height: 115%;
+  image-rendering: pixelated;
+  object-fit: cover;
+}
+
+.back {
+  background-color: #6b4a00;
+  border: none;
+  box-shadow:
+    inset 0 0 0 2px #6b4a00,
+    inset 0 0 0 4px #a66b00,
+    inset 0 0 0 6px #6b4a00;
+  transform: translateZ(-17px) rotateX(180deg);
+  overflow: hidden;
+}
+
+.back img {
+  width: 115%;
+  height: 115%;
+  image-rendering: pixelated;
+  object-fit: cover;
+}
+
+/* ===== 3D EDGE / RANT ===== */
+.edge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: translateX(83px);
+  transform-style: preserve-3d;
+}
+
+.segment {
+  height: 200px;
+  width: 34px;
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.segment::before,
+.segment::after {
+  content: "";
+  display: block;
+  height: 20px;
+  width: 34px;
+  position: absolute;
+  transform: rotateX(84.375deg);
+}
+
+.segment::before {
+  transform-origin: top center;
+  background: repeating-linear-gradient(
+    #6b4a00 0%,
+    #6b4a00 10%,
+    #a66b00 10%,
+    #a66b00 20%,
+    #d49a1f 20%,
+    #d49a1f 35%,
+    #f2c94c 35%,
+    #f2c94c 50%,
+    #f2c94c 50%,
+    #f2c94c 55%,
+    #f2c94c 55%,
+    #f2c94c 70%,
+    #d49a1f 70%,
+    #d49a1f 80%,
+    #a66b00 80%,
+    #a66b00 90%,
+    #6b4a00 90%,
+    #6b4a00 100%
+  );
+}
+
+.segment::after {
+  bottom: 0;
+  transform-origin: center bottom;
+  background: repeating-linear-gradient(
+    #6b4a00 0%,
+    #6b4a00 10%,
+    #a66b00 10%,
+    #a66b00 20%,
+    #d49a1f 20%,
+    #d49a1f 35%,
+    #f2c94c 35%,
+    #f2c94c 50%,
+    #f2c94c 50%,
+    #f2c94c 55%,
+    #f2c94c 55%,
+    #f2c94c 70%,
+    #d49a1f 70%,
+    #d49a1f 80%,
+    #a66b00 80%,
+    #a66b00 90%,
+    #6b4a00 90%,
+    #6b4a00 100%
+  );
+}
+
+.segment:nth-child(1) {
+  transform: rotateY(90deg) rotateX(11.25deg);
+}
+.segment:nth-child(2) {
+  transform: rotateY(90deg) rotateX(22.5deg);
+}
+.segment:nth-child(3) {
+  transform: rotateY(90deg) rotateX(33.75deg);
+}
+.segment:nth-child(4) {
+  transform: rotateY(90deg) rotateX(45deg);
+}
+.segment:nth-child(5) {
+  transform: rotateY(90deg) rotateX(56.25deg);
+}
+.segment:nth-child(6) {
+  transform: rotateY(90deg) rotateX(67.5deg);
+}
+.segment:nth-child(7) {
+  transform: rotateY(90deg) rotateX(78.75deg);
+}
+.segment:nth-child(8) {
+  transform: rotateY(90deg) rotateX(90deg);
+}
+.segment:nth-child(9) {
+  transform: rotateY(90deg) rotateX(101.25deg);
+}
+.segment:nth-child(10) {
+  transform: rotateY(90deg) rotateX(112.5deg);
+}
+.segment:nth-child(11) {
+  transform: rotateY(90deg) rotateX(123.75deg);
+}
+.segment:nth-child(12) {
+  transform: rotateY(90deg) rotateX(135deg);
+}
+.segment:nth-child(13) {
+  transform: rotateY(90deg) rotateX(146.25deg);
+}
+.segment:nth-child(14) {
+  transform: rotateY(90deg) rotateX(157.5deg);
+}
+.segment:nth-child(15) {
+  transform: rotateY(90deg) rotateX(168.75deg);
+}
+.segment:nth-child(16) {
+  transform: rotateY(90deg) rotateX(180deg);
+}
